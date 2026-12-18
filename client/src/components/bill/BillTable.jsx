@@ -103,10 +103,8 @@ const styles = {
     backgroundColor: '#ffffff',
     borderRadius: 'var(--border-radius)',
     border: '1.5px solid var(--gray-border)',
-    overflowX: 'auto',
+    overflow: 'hidden',
     boxShadow: 'var(--shadow-sm)',
-    width: '100%',
-    boxSizing: 'border-box',
   },
   table: {
     width: '100%',

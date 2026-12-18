@@ -60,9 +60,9 @@ const DEFAULT_PRODUCTS = [
   // --- Bleach ---
   { id: "bl1", gu: "બ્લીચ - ૧", en: "Bleach - 1", pouch: null, bottle: 40, category: "Other" },
   { id: "bl5", gu: "બ્લીચ - ૫", en: "Bleach - 5", pouch: null, bottle: 175, category: "Other" },
-  // --- Bath Liquid Soap ---
-  { id: "bls500", gu: "બાથ લીક્વિડ શોપ - ૫૦૦", en: "Bath Liquid Soap - 500ml", pouch: null, bottle: null, category: "Other" },
-  { id: "bls1", gu: "બાથ લીક્વિડ શોપ - ૧", en: "Bath Liquid Soap - 1", pouch: null, bottle: null, category: "Other" },
+  // --- Bath Gel ---
+  { id: "bls500", gu: "બાથ જેલ - ૫૦૦ ગ્રામ", en: "Bath Gel - 500 gram", pouch: null, bottle: 60, category: "Liquid Soap" },
+  { id: "bls1", gu: "બાથ જેલ - ૧ કિલો", en: "Bath Gel - 1 Kg", pouch: null, bottle: 80, category: "Liquid Soap" },
 ];
 
 module.exports = { DEFAULT_PRODUCTS };

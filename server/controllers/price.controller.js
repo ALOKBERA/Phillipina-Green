@@ -45,20 +45,27 @@ const syncDefaultPrices = async () => {
             upsert: true,
           },
         });
-      } else if (!existing.nameGu || !existing.nameEn || !existing.category) {
-        // Product exists but lacks readable names/category: update metadata only, preserve existing custom prices
-        bulkOps.push({
-          updateOne: {
-            filter: { productId: def.id },
-            update: {
-              $set: {
-                nameGu: def.gu || existing.nameGu || '',
-                nameEn: def.en || existing.nameEn || '',
-                category: def.category || existing.category || '',
-              },
+      } else {
+        const updateFields = {};
+        if (existing.nameGu !== (def.gu || '')) updateFields.nameGu = def.gu || '';
+        if (existing.nameEn !== (def.en || '')) updateFields.nameEn = def.en || '';
+        if (existing.category !== (def.category || '')) updateFields.category = def.category || '';
+        // Populate newly introduced default prices when DB still has null, without overwriting custom prices
+        if (existing.pouch === null && def.pouch !== null && def.pouch !== undefined) {
+          updateFields.pouch = def.pouch;
+        }
+        if (existing.bottle === null && def.bottle !== null && def.bottle !== undefined) {
+          updateFields.bottle = def.bottle;
+        }
+
+        if (Object.keys(updateFields).length > 0) {
+          bulkOps.push({
+            updateOne: {
+              filter: { productId: def.id },
+              update: { $set: updateFields },
             },
-          },
-        });
+          });
+        }
       }
     }
 
