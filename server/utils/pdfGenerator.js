@@ -1,6 +1,7 @@
 const PDFDocument = require('pdfkit');
 const fs = require('fs');
 const path = require('path');
+const { DEFAULT_PRODUCTS } = require('../data/products.data');
 
 /**
  * Generates a daily sales PDF report using pdfkit.
@@ -136,8 +137,14 @@ const generatePdf = (record) => {
          doc.font(guFont).text('પાઉચ ', 310, yPosition + 8, { continued: true })
             .font(enFont).text('(Pouch)');
       } else {
-         doc.font(guFont).text('બોટલ ', 310, yPosition + 8, { continued: true })
-            .font(enFont).text('(Bottle)');
+         const catalogProduct = DEFAULT_PRODUCTS.find((p) => p.id === item.productId);
+         if (catalogProduct?.unit === 'pcs') {
+            doc.font(guFont).text('નંગ ', 310, yPosition + 8, { continued: true })
+               .font(enFont).text(`(${catalogProduct.weight || 'Pcs'})`);
+         } else {
+            doc.font(guFont).text('બોટલ ', 310, yPosition + 8, { continued: true })
+               .font(enFont).text('(Bottle)');
+         }
       }
 
       // Qty

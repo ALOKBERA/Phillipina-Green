@@ -1,4 +1,5 @@
 import React from 'react';
+import { PRODUCTS } from '../../data/products';
 
 export const BillTable = ({ items = [], onRemoveItem, disabled = false }) => {
   if (items.length === 0) {
@@ -40,6 +41,10 @@ export const BillTable = ({ items = [], onRemoveItem, disabled = false }) => {
           {items.map((item, index) => {
             const subtotal = item.quantity * item.unitPrice;
             const isPouch = item.variant === 'pouch';
+            const catalogProduct = PRODUCTS.find((p) => p.id === item.productId);
+            const variantLabel = isPouch
+              ? 'પાઉચ'
+              : catalogProduct?.weight || (catalogProduct?.unit === 'pcs' ? 'નંગ' : 'બોટલ');
 
             return (
               <tr key={`${item.productId}_${item.variant}_${item.flavour || ''}`} style={styles.row}>
@@ -55,7 +60,7 @@ export const BillTable = ({ items = [], onRemoveItem, disabled = false }) => {
                       color: isPouch ? 'var(--green-dark)' : '#1e5ba8',
                     }}
                   >
-                    {isPouch ? 'પાઉચ' : 'બોટલ'}
+                    {variantLabel}
                   </span>
                 </td>
                 <td style={styles.td}>₹{item.unitPrice}</td>

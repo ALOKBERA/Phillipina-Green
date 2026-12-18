@@ -68,7 +68,7 @@ export const ProductCard = ({ product, quantities = {}, onUpdateQty, disabled = 
 
         {hasBottle && (
           <div style={styles.row}>
-            <span style={{ ...styles.label, color: '#1e5ba8' }}>બોટલ</span>
+            <span style={{ ...styles.label, color: '#1e5ba8' }}>{product.weight || (product.unit === 'pcs' ? 'નંગ' : 'બોટલ')}</span>
             <span style={{ ...styles.price, backgroundColor: '#e8f0fa', color: '#1e5ba8' }}>
               ₹{mergedProduct.bottle}
             </span>

@@ -63,6 +63,11 @@ const DEFAULT_PRODUCTS = [
   // --- Bath Gel ---
   { id: "bls500", gu: "બાથ જેલ - ૫૦૦ ગ્રામ", en: "Bath Gel - 500 gram", pouch: null, bottle: 60, category: "Liquid Soap" },
   { id: "bls1", gu: "બાથ જેલ - ૧ કિલો", en: "Bath Gel - 1 Kg", pouch: null, bottle: 80, category: "Liquid Soap" },
+  // --- Brooms ---
+  { id: "sav_green_250", gu: "સાવરણી - ગ્રીન (૨૫૦g)", en: "Savarani - Green 250g", unit: "pcs", weight: "250g", pouch: null, bottle: 65, category: "Brooms" },
+  { id: "sav_black_300", gu: "સાવરણી - બ્લેક (૩૦૦g)", en: "Savarani - Black 300g", unit: "pcs", weight: "300g", pouch: null, bottle: 80, category: "Brooms" },
+  { id: "savr_lblack_300", gu: "સાવરણા - લાઈટ બ્લેક (૩૦૦g)", en: "Savarana - Light Black 300g", unit: "pcs", weight: "300g", pouch: null, bottle: 65, category: "Brooms" },
+  { id: "savr_hred_350", gu: "સાવરણા - હેવી રેડ (૩૫૦g)", en: "Savarana - Heavy Red 350g", unit: "pcs", weight: "350g", pouch: null, bottle: 80, category: "Brooms" },
 ];
 
 module.exports = { DEFAULT_PRODUCTS };
